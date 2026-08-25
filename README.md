@@ -75,3 +75,53 @@ git commit -m "Track large CSVs with Git LFS"
   Учтите, что миграция существующей истории (если файлы уже были закоммичены) потребует дополнительных шагов (`git lfs migrate import` или `git filter-repo`/BFG).
 
 Если хотите, могу дополнить README инструкцией по воспроизведению моделей или примерами env-файлов.
+
+Run Rasa locally
+1. Создайте виртуальное окружение и установите зависимости:
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+2. Создайте локальные файлы конфигурации по образцу:
+
+```bash
+cp config.example.yml config.yml
+# или вручную создайте config.yml и credentials.yml на основе шаблона
+```
+
+3. Обучите или подготовьте модели (если у вас есть данные):
+
+```bash
+rasa train
+```
+
+4. Запустите сервер действий (action server) в отдельном терминале:
+
+```bash
+rasa run actions
+```
+
+5. Запустите Rasa (API-enabled) или режим shell:
+
+```bash
+# запустить Rasa с API (лучше для интеграции с bridge/telegram)
+rasa run --enable-api
+
+# или интерактивно
+rasa shell
+```
+
+6. Проверка взаимодействия с actions server
+
+По умолчанию `endpoints.yml` ожидает action server на `http://localhost:5055/webhook` — убедитесь, что `rasa run actions` запущен и доступен по этому адресу.
+
+Notes
+- Если вы используете `telegram_bridge.py`, заполните `credentials.yml` и `config.yml` соответствующими токенами и настройками.
+- Модели и большие CSV-файлы не включены в репозиторий; используйте локальную генерацию или внешнее хранилище.
+

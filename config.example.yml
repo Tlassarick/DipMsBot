@@ -1,0 +1,21 @@
+# Example configuration (do NOT store real secrets here)
+
+telegram:
+  token: "YOUR_TELEGRAM_BOT_TOKEN"
+  chat_id: "YOUR_CHAT_ID"
+
+database:
+  host: "localhost"
+  port: 5432
+  user: "dbuser"
+  password: "dbpassword"
+  name: "dbname"
+
+# Rasa / action server settings
+action_server:
+  url: "http://localhost:5055/webhook"
+
+# Optional external services
+storage:
+  s3_bucket: "your-bucket-name"
+  s3_region: "us-east-1"
